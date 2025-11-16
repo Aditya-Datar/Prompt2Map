@@ -1,0 +1,88 @@
+/* Original style: Make map and body fill the screen
+*/
+html, body {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* The map must be absolutely positioned to
+  allow the control panel to float on top.
+*/
+#map {
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1; /* Place map in the back */
+}
+
+/* NEW: A beautiful, floating panel for our controls 
+*/
+.control-panel {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10; /* Place panel on top of the map */
+  
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 250px;
+}
+
+.control-panel h3 {
+  margin: 0 0 5px 0;
+  text-align: center;
+  color: #333;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.input-group label {
+  font-size: 0.9em;
+  font-weight: 600;
+  color: #555;
+}
+
+.input-group input[type="text"] {
+  padding: 10px;
+  font-size: 1em;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input[type="text"]:focus {
+  outline: none;
+  border-color: #a80000;
+  box-shadow: 0 0 0 3px rgba(0,120,168,0.2);
+}
+
+#plotButton {
+  padding: 12px;
+  font-size: 1.1em;
+  font-weight: 600;
+  color: white;
+  background-color: #00a80b; /* A nice blue */
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#plotButton:hover {
+  background-color: #008f0a;
+}

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+
+    <Placemark>
+      <name>Start (Home)</name>
+      <Point>
+        <coordinates>-118.2905008,34.0274379,0</coordinates>
+      </Point>
+    </Placemark>
+
+    <Folder>
+      <name>Libraries</name>
+      <Placemark>
+        <name>Leavey Library</name>
+        <Point>
+          <coordinates>-118.2824998,34.021494,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Doheny Library</name>
+        <Point>
+          <coordinates>-118.2843287,34.0207993,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Hoose Library</name>
+        <Point>
+          <coordinates>-118.2863576,34.0187162,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>Eateries</name>
+      <Placemark>
+        <name>RTCC Cafe</name>
+        <Point>
+          <coordinates>-118.286099,34.0202486,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>EVK Cafe</name>
+        <Point>
+          <coordinates>-118.2821505,34.0212273,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Fertitta Cafe</name>
+        <Point>
+          <coordinates>-118.2822667,34.0189414,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>Waterworks</name>
+      <Placemark>
+        <name>Generations Ftn</name>
+        <Point>
+          <coordinates>-118.2829463,34.0219506,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Doheny Fountain</name>
+        <Point>
+          <coordinates>-118.2846583,34.0208312,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>White Horse Ftn</name>
+        <Point>
+          <coordinates>-118.2854676,34.0203602,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Marshall Ftn</name>
+        <Point>
+          <coordinates>-118.2850513,34.0190864,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>USC Village Ftn</name>
+        <Point>
+          <coordinates>-118.2851652,34.024958,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+
+    <Folder>
+      <name>Department Buildings</name>
+      <Placemark>
+        <name>SAL (CS)</name>
+        <Point>
+          <coordinates>-118.2891169,34.0194513,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>USC Viterbi</name>
+        <Point>
+          <coordinates>-118.2880701,34.0201187,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Architecture</name>
+        <Point>
+          <coordinates>-118.2876477,34.0191856,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Marshall School</name>
+        <Point>
+          <coordinates>-118.2854959,34.0185827,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>USC Law</name>
+        <Point>
+          <coordinates>-118.2841032,34.0188982,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark>
+        <name>Taper Hall (TTH)</name>
+        <Point>
+          <coordinates>-118.2839428,34.0224059,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+
+  </Document>
+</kml>

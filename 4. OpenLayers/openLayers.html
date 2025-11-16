@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>OpenLayers - USC Locations</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v9.1.0/ol.css">
+  
+  <style>
+    /* Make the map fill the page */
+    html, body, #map {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* --- Styles for the Click Popup --- */
+    .ol-popup {
+      position: absolute;
+      background-color: white;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #cccccc;
+      bottom: 12px;
+      left: -50px;
+      min-width: 180px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .ol-popup:after, .ol-popup:before {
+      top: 100%;
+      border: solid transparent;
+      content: " ";
+      height: 0;
+      width: 0;
+      position: absolute;
+      pointer-events: none;
+    }
+    .ol-popup:after {
+      border-top-color: white;
+      border-width: 10px;
+      left: 48px;
+      margin-left: -10px;
+    }
+    .ol-popup:before {
+      border-top-color: #cccccc;
+      border-width: 11px;
+      left: 48px;
+      margin-left: -11px;
+    }
+    .ol-popup-closer {
+      text-decoration: none;
+      position: absolute;
+      top: 2px;
+      right: 8px;
+      font-size: 20px;
+      color: #777;
+    }
+    .ol-popup-closer:after {
+      content: "✖";
+    }
+    #popup-content b {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="map"></div>
+
+  <div id="popup" class="ol-popup">
+    <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+    <div id="popup-content"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ol@v9.1.0/dist/ol.js"></script>
+
+  <script>
+    // --- Part 1: Your 18 Locations ---
+    const myLocations = [
+      { name: 'Start (Home)', coords: [-118.2905008, 34.0274379] },
+      { name: 'Leavey Library', coords: [-118.2824998, 34.021494] },
+      { name: 'Doheny Library', coords: [-118.2843287, 34.0207993] },
+      { name: 'Hoose Library', coords: [-118.2863576, 34.0187162] },
+      { name: 'RTCC Cafe', coords: [-118.286099, 34.0202486] },
+      { name: 'EVK', coords: [-118.2821505, 34.0212273] },
+      { name: 'Fertitta Cafe', coords: [-118.2822667, 34.0189414] },
+      { name: 'Generations Ftn', coords: [-118.2829463, 34.0219506] },
+      { name: 'Doheny Fountain', coords: [-118.2846583, 34.0208312] },
+      { name: 'White Horse Ftn', coords: [-118.2854676, 34.0203602] },
+      { name: 'Marshall Ftn', coords: [-118.2850513, 34.0190864] },
+      { name: 'USC Village Ftn', coords: [-118.2851652, 34.024958] },
+      { name: 'SAL (CS)', coords: [-118.2891169, 34.0194513] },
+      { name: 'USC Viterbi', coords: [-118.2880701, 34.0201187] },
+      { name: 'Architecture', coords: [-118.2876477, 34.0191856] },
+      { name: 'Marshall School', coords: [-118.2854959, 34.0185827] },
+      { name: 'USC Law', coords: [-118.2841032, 34.0188982] },
+      { name: 'Taper Hall (TTH)', coords: [-118.2839428, 34.0224059] }
+    ];
+
+    // --- Part 2: Store Locations in HTML5 localStorage ---
+    function storeLocations() {
+      if (!localStorage.getItem('uscLocations')) {
+        localStorage.setItem('uscLocations', JSON.stringify(myLocations));
+        console.log('Locations stored in localStorage.');
+      } else {
+        console.log('Locations already found in localStorage.');
+      }
+    }
+
+    // --- Part 3: Retrieve Locations from localStorage ---
+    function getLocations() {
+      const storedData = localStorage.getItem('uscLocations');
+      return JSON.parse(storedData);
+    }
+
+    // --- Part 4: Initialize the OpenLayers Map ---
+    function initMap() {
+      storeLocations();
+      const locationsToPlot = getLocations();
+
+      const popupContainer = document.getElementById('popup');
+      const popupContent = document.getElementById('popup-content');
+      const popupCloser = document.getElementById('popup-closer');
+
+      const overlay = new ol.Overlay({
+        element: popupContainer,
+        autoPan: { animation: { duration: 250 } },
+      });
+
+      popupCloser.onclick = function() {
+        overlay.setPosition(undefined);
+        popupCloser.blur();
+        return false;
+      };
+
+      // Create features (points) for the map
+      const features = locationsToPlot.map(function(location) {
+        return new ol.Feature({
+          geometry: new ol.geom.Point(ol.proj.fromLonLat(location.coords)),
+          name: location.name
+        });
+      });
+
+      const vectorSource = new ol.source.Vector({
+        features: features
+      });
+
+      // --- UPDATED: Create the Vector Layer ---
+      const vectorLayer = new ol.layer.Vector({
+        source: vectorSource,
+        style: function(feature) {
+          return new ol.style.Style({
+            image: new ol.style.Icon({
+              anchor: [0.5, 1],
+              anchorXUnits: 'fraction',
+              anchorYUnits: 'fraction',
+              src: 'https://cdn-icons-png.flaticon.com/512/684/684908.png',
+              scale: 0.07
+            }),
+            text: new ol.style.Text({
+              text: feature.get('name'),
+              font: '12px Calibri,sans-serif',
+              fill: new ol.style.Fill({ color: '#000' }),
+              stroke: new ol.style.Stroke({ color: '#fff', width: 3 }),
+              offsetY: 10
+            })
+          });
+        }
+      });
+
+      // --- Define Basemap Layers ---
+      const osmLayer = new ol.layer.Tile({
+        source: new ol.source.OSM()
+      });
+      
+      const satelliteLayer = new ol.layer.Tile({
+        source: new ol.source.XYZ({
+          url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+          maxZoom: 19
+        })
+      });
+
+      // Create the main map object
+      const map = new ol.Map({
+        target: 'map',
+        layers: [
+          osmLayer, // Standard street map
+          // satelliteLayer, // Uncomment for satellite
+          vectorLayer
+        ],
+        overlays: [overlay], 
+        view: new ol.View({
+          center: ol.proj.fromLonLat([-118.2843287, 34.0207993]),
+          zoom: 16
+        })
+      });
+
+      // --- Click listener to show popup ---
+      map.on('click', function(evt) {
+        const feature = map.forEachFeatureAtPixel(evt.pixel, function(f) {
+          return f;
+        });
+        
+        if (feature) {
+          const coordinates = feature.getGeometry().getCoordinates();
+          const locationName = feature.get('name');
+          popupContent.innerHTML = '<b>' + locationName + '</b>';
+          overlay.setPosition(coordinates);
+        } else {
+          overlay.setPosition(undefined);
+          popupCloser.blur();
+        }
+      });
+
+      // --- Hover listener to change cursor ---
+      map.on('pointermove', function(e) {
+        const pixel = map.getEventPixel(e.originalEvent);
+        const hit = map.hasFeatureAtPixel(pixel);
+        map.getTargetElement().style.cursor = hit ? 'pointer' : '';
+      });
+
+      console.log('Map initialized with popups and styles.');
+    }
+
+    // Run the main function
+    initMap();
+
+  </script>
+</body>
+</html>

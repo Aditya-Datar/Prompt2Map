@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coordinate Plotter</title>
+
+  <!-- External Libraries -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+  
+  <!-- Our new external stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- The map container -->
+  <div id="map"></div>
+
+  <!-- The styled control panel -->
+  <div class="control-panel">
+    <h3>Plot Location</h3>
+    
+    <div class="input-group">
+      <label for="lat">Latitude</label>
+      <input type="text" id="lat" placeholder="e.g., 34.0207993">
+    </div>
+    
+    <div class="input-group">
+      <label for="lon">Longitude</label>
+      <input type="text" id="lon" placeholder="e.g., -118.2843287">
+    </div>
+
+    <button id="plotButton">Plot</button>
+  </div>
+
+  <!-- External JavaScript Libraries -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
+
+  <!-- Our new external script file -->
+  <script src="script.js"></script>
+</body>
+</html>
